@@ -1,0 +1,57 @@
+name: validate
+
+# A malformed issue form does not error anywhere — GitHub silently stops
+# offering it and falls back to a blank issue. Since this repo's whole job is
+# serving files to 26 other repos, a break here is invisible in all 26.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  validate:
+    name: validate defaults
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Issue forms are valid YAML with the fields GitHub requires
+        run: |
+          python3 - <<'PY'
+          import glob, sys, yaml
+
+          failures = []
+          forms = sorted(glob.glob(".github/ISSUE_TEMPLATE/*.yml"))
+          if not forms:
+              sys.exit("no issue templates found — this repo exists to serve them")
+
+          for path in forms:
+              try:
+                  doc = yaml.safe_load(open(path))
+              except Exception as exc:
+                  failures.append(f"{path}: not valid YAML: {exc}")
+                  continue
+              if path.endswith("config.yml"):
+                  continue
+              for field in ("name", "description", "body"):
+                  if not doc.get(field):
+                      failures.append(f"{path}: missing required key `{field}`")
+              for i, block in enumerate(doc.get("body") or []):
+                  if not block.get("type"):
+                      failures.append(f"{path}: body[{i}] has no `type`")
+
+          print(f"checked {len(forms)} template(s)")
+          if failures:
+              sys.exit("\n".join(failures))
+          PY
+
+      - name: The files GitHub serves as defaults are all present
+        run: |
+          missing=0
+          for f in SECURITY.md CONTRIBUTING.md .github/PULL_REQUEST_TEMPLATE.md profile/README.md CODEOWNERS LICENSE; do
+            [ -f "$f" ] || { echo "missing: $f"; missing=1; }
+          done
+          exit $missing

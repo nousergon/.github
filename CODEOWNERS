@@ -1,0 +1,10 @@
+# Ownership of record for this repository.
+#
+# Required of EVERY repo by repository-baseline-policy.md §3.3 — including this
+# one, which is the repository that serves org-wide defaults but is NOT exempt
+# from them.
+#
+# Note that CODEOWNERS is one of the few community-health files GitHub does NOT
+# serve as an org-wide default, so this file governs this repository only.
+
+* @cipher813

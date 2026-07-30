@@ -1,0 +1,42 @@
+name: Feature or change request
+description: Propose something that does not exist yet, or a change to how something works.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: >-
+        What are you unable to do today? Describe the situation, not the
+        solution — a request framed only as an implementation hides the problem
+        it was meant to solve, and the best answer is often a different one.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you have in mind
+      description: Your proposed change, if you have one.
+    validations:
+      required: false
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What else you considered
+      description: Including doing nothing, and why that is not enough.
+    validations:
+      required: false
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Does this change what the system believes, or how it is operated?
+      description: >-
+        Rough steer for triage — a change to behaviour and a change to
+        ergonomics are reviewed very differently here.
+      options:
+        - Behaviour or output
+        - Developer or operator ergonomics
+        - Documentation only
+        - Not sure
+    validations:
+      required: false

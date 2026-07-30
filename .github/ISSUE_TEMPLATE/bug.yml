@@ -1,0 +1,51 @@
+name: Bug report
+description: Something behaves differently from how it is documented or intended.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a suspected **security** vulnerability, stop here and use private
+        vulnerability reporting instead — see SECURITY.md.
+  - type: input
+    id: repo-area
+    attributes:
+      label: Where
+      description: Repository, and the file or command if you know it.
+      placeholder: symposion — server/index.mjs, POST /api/personas
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you observed, including the exact error if there was one.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected instead
+      description: >-
+        This matters more than it looks. Most reports that go nowhere are ones
+        where the behaviour was intended and nobody realised the reporter
+        expected something else.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: Smallest sequence that shows it. If it is intermittent, say so and how often.
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Version or commit, OS, runtime version — whatever is relevant.
+    validations:
+      required: false
